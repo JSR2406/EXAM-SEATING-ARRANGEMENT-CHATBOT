@@ -9,7 +9,7 @@ An intelligent, full-stack AI chatbot platform featuring Retrieval-Augmented Gen
 ---
 
 ## 🚀 Live Demo
-Experience the platform here: **[https://mini-project-ai-backend.vercel.app](https://mini-project-ai-backend.vercel.app)**
+Experience the platform here: **[https://exam-seating-chatbot.vercel.app/](https://exam-seating-chatbot.vercel.app/)**
 
 ---
 
