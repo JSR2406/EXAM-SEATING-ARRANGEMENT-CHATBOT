@@ -1,4 +1,4 @@
-# 🤖 Advanced AI Chatbot Platform
+# Conversational AI Prototype · Exam Seating Repository
 
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mini-project-ai-backend.vercel.app)
 [![Tech Stack](https://img.shields.io/badge/Tech%20Stack-React%20%2B%20FastAPI-blue?style=for-the-badge)](https://mini-project-ai-backend.vercel.app)
@@ -104,3 +104,16 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 Built with ❤️ by [Janmejay Singh](https://github.com/JSR2406)
+
+## Engineering review
+
+| Implementation area | Code or documentation |
+| --- | --- |
+| Existing FastAPI conversational service | [`backend`](backend) |
+| React interface | [`frontend`](frontend) |
+| General chatbot tests | [`test_capabilities.py`](test_capabilities.py) |
+| Basic test script | [`test_simple.py`](test_simple.py) |
+
+The current files primarily implement a general-purpose chatbot. An exam-specific seating allocation algorithm is not established by the current implementation guide.
+
+For code review, open a scoped [issue](https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT/issues) or [pull request](https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT/pulls) with a reproducible case and the relevant verification result.
