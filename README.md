@@ -1,6 +1,6 @@
 # Conversational UI Prototype · Exam Seating Repository
 
-This repository's existing code is a generic chatbot UI/backend wrapper, substantially overlapping the general chatbot project. It does not contain a seating allocation algorithm, room/student data model, exam scheduling or conflict validation. The current hardening draft intentionally serves a stateless, deterministic text-only UI demo; no model inference, RAG, voice, database retention, upload or seating functionality is claimed.
+This repository's existing code is a generic chatbot UI/backend wrapper, substantially overlapping the general chatbot project. Before the separate provisional seating draft, it did not contain a seating allocation algorithm, room/student data model, exam scheduling or conflict validation. The new reviewer-only vertical slice implements deterministic synthetic room capacity and optional same-group-per-room limits; it is not a verified exam system. The current hardening draft intentionally serves a stateless, deterministic text-only UI demo; no model inference, RAG, voice, database retention, upload or seating functionality is claimed.
 
 **Prior deployment link is historical and not verified to serve this draft.** This draft has not been merged or deployed. Never submit real student records or private documents.
 
@@ -94,6 +94,6 @@ Built with ❤️ by [Janmejay Singh](https://github.com/JSR2406)
 | General chatbot tests | [`test_capabilities.py`](test_capabilities.py) |
 | Basic test script | [`test_simple.py`](test_simple.py) |
 
-The current files primarily implement a general-purpose chatbot. An exam-specific seating allocation algorithm is absent. This demo exposes process health and a bounded fixed capability message only. Legacy chatbot/RAG/voice/session code is retained but not mounted; it requires a separate authorized identity, cost and data isolation review. See [demo boundary](docs/DEMO_BOUNDARY.md).
+The original files primarily implement a general-purpose chatbot. The separate provisional seating reviewer API is a bounded deterministic synthetic allocation, not a working exam administration product. This demo exposes process health and a bounded fixed capability message only. Legacy chatbot/RAG/voice/session code is retained but not mounted; it requires a separate authorized identity, cost and data isolation review. See [demo boundary](docs/DEMO_BOUNDARY.md) and [seating review boundary](docs/SEATING_PREVIEW.md).
 
 For code review, open a scoped [issue](https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT/issues) or [pull request](https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT/pulls) with a reproducible case and the relevant verification result.
