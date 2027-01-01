@@ -111,8 +111,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             Start a conversation
                         </h3>
                         <p className="text-sm text-slate-400 max-w-sm">
-                            Send a message to begin chatting with the AI assistant.
-                            Upload documents to enable context-aware responses.
+                            Send a non-sensitive message to preview the conversational interface.
+                            No AI provider, documents or exam seating allocation are enabled.
                         </p>
                     </motion.div>
                 )}

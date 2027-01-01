@@ -27,7 +27,6 @@ import Button from './components/ui/Button';
 import Switch from './components/ui/Switch';
 import Slider from './components/ui/Slider';
 import FileDropZone from './components/ui/FileDropZone';
-import FeedbackModal from './components/ui/FeedbackModal';
 import { ThemeToggleWithLabel } from './components/ui/ThemeToggle';
 import { WaveformVisualizer } from './components/voice/VoiceButton';
 
@@ -41,9 +40,8 @@ const navItems = [
 ];
 
 const quickSuggestions = [
-    'What can you help me with?',
-    'Tell me about RAG',
-    'How does voice chat work?',
+    'What is this prototype?',
+    'Does seating allocation exist?',
 ];
 
 // Chat Page Component
@@ -53,45 +51,8 @@ const ChatPage: React.FC = () => {
         isLoading,
         isTyping,
         error,
-        sendMessage,
-        uploadDocument,
-        submitFeedback
+        sendMessage
     } = useChatContext();
-    const [showFeedbackModal, setShowFeedbackModal] = useState(false);
-    const [feedbackMessageId, setFeedbackMessageId] = useState<number | null>(null);
-
-    const handleFileUpload = async (file: File) => {
-        try {
-            const result = await uploadDocument(file);
-            toast.success(`Uploaded ${result.filename}`, {
-                description: `${result.chunkCount} chunks processed for RAG`,
-                icon: <Sparkles className="w-4 h-4" />,
-            });
-        } catch {
-            toast.error('Upload failed', {
-                description: 'Please try again with a .txt, .md, or .csv file'
-            });
-        }
-    };
-
-    const handleFeedback = (messageId: number, rating: number) => {
-        if (rating === 1) {
-            // Quick thumbs up
-            submitFeedback(messageId, rating, ['helpful']);
-            toast.success('Thanks for the feedback!');
-        } else {
-            // Open modal for detailed feedback
-            setFeedbackMessageId(messageId);
-            setShowFeedbackModal(true);
-        }
-    };
-
-    const handleFeedbackSubmit = (rating: number, tags: string[], _comment: string) => {
-        if (feedbackMessageId) {
-            submitFeedback(feedbackMessageId, rating, tags);
-        }
-        setShowFeedbackModal(false);
-    };
 
     return (
         <div className="flex flex-col h-full">
@@ -114,7 +75,6 @@ const ChatPage: React.FC = () => {
                 messages={messages}
                 isLoading={isLoading}
                 isTyping={isTyping}
-                onFeedback={handleFeedback}
                 className="flex-1"
             />
 
@@ -122,19 +82,13 @@ const ChatPage: React.FC = () => {
             <div className="p-4 border-t border-dark-700/50 bg-dark-900/50 backdrop-blur-xl">
                 <ChatInput
                     onSend={sendMessage}
-                    onFileUpload={handleFileUpload}
                     isLoading={isLoading}
                     suggestions={messages.length === 0 ? quickSuggestions : []}
-                    placeholder="Ask anything..."
+                    placeholder="Try a non-sensitive demo message (max 1,000 characters)"
                 />
             </div>
 
-            {/* Feedback Modal */}
-            <FeedbackModal
-                isOpen={showFeedbackModal}
-                onClose={() => setShowFeedbackModal(false)}
-                onSubmit={handleFeedbackSubmit}
-            />
+
         </div>
     );
 };
@@ -425,7 +379,7 @@ const AppContent: React.FC = () => {
                                     <Sparkles className="w-6 h-6 text-white" />
                                 </motion.div>
                                 <div>
-                                    <h1 className="font-bold text-white">AI Chatbot</h1>
+                                    <h1 className="font-bold text-white">Conversational Demo</h1>
                                     <p className="text-xs text-slate-500">RAG-Powered</p>
                                 </div>
                             </div>
@@ -445,7 +399,7 @@ const AppContent: React.FC = () => {
                         {/* Navigation */}
                         <nav className="flex-1 px-3 py-2">
                             <div className="space-y-1">
-                                {navItems.map((item) => (
+                                {navItems.filter((item) => item.id === 'chat').map((item) => (
                                     <motion.button
                                         key={item.id}
                                         onClick={() => setActiveTab(item.id)}
@@ -504,7 +458,7 @@ const AppContent: React.FC = () => {
                         </motion.button>
                         <div>
                             <h2 className="font-semibold text-white capitalize">{activeTab}</h2>
-                            <p className="text-xs text-slate-500">AI-powered assistant</p>
+                            <p className="text-xs text-slate-500">Offline conversational preview</p>
                         </div>
                     </div>
 
@@ -514,13 +468,14 @@ const AppContent: React.FC = () => {
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                         >
-                            <Badge variant="success" pulse>
-                                Connected
+                            <Badge variant="default">
+                                Demo only
                             </Badge>
                         </motion.div>
                     )}
                 </header>
 
+                <div role="status" className="px-4 py-3 text-sm bg-amber-500/10 text-amber-300 border-b border-amber-500/20">General chatbot UI prototype only. No seating allocation, student records, AI provider, RAG, uploads, voice or stored chat history. Use non-sensitive demo messages only.</div>
                 {/* Page content */}
                 <div className="flex-1 overflow-hidden">
                     <AnimatePresence mode="wait">
