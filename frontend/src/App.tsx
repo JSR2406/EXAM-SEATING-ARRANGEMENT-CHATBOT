@@ -475,7 +475,7 @@ const AppContent: React.FC = () => {
                     )}
                 </header>
 
-                <div role="status" className="px-4 py-3 text-sm bg-amber-500/10 text-amber-300 border-b border-amber-500/20">General chatbot UI prototype only. No seating allocation, student records, AI provider, RAG, uploads, voice or stored chat history. Use non-sensitive demo messages only.</div>
+                <div role="status" className="px-4 py-3 text-sm bg-amber-500/10 text-amber-300 border-b border-amber-500/20">General chatbot UI prototype. No seating allocation in chat, student records, AI provider, RAG, uploads, voice or stored chat history. Use non-sensitive demo messages only. <a className="underline" href="/api/v1/seating/preview">Private synthetic seating reviewer preview</a>.</div>
                 {/* Page content */}
                 <div className="flex-1 overflow-hidden">
                     <AnimatePresence mode="wait">

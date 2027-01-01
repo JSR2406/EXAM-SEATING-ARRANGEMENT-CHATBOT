@@ -12,3 +12,6 @@ Repo tree comparison against JSR2406/AI-CHATBOT- main found 51 identical file bl
 `python -m pytest tests/test_offline_demo.py -q` six offline synthetic tests: root/health mode, deterministic no-echo stateless chat including fake tool/session requests, disabled legacy data/provider endpoints, input validation, declared+chunked body limits/deadline/rate, generic diagnostic failure. No actual student records, documents, provider, external network or deployment.
 
 A true seating application would require an explicitly scoped room/seat model, pseudonymous student IDs, session/exam/capacity/constraint rules, deterministic allocator with unassigned/conflict reporting, audit/review and tenant permissions. That is not implemented or represented as working in this draft.
+
+
+**Follow-up:** a separate stacked draft now contains a provisional private synthetic seating vertical slice. The duplication finding remains about the original source. See SEATING_PREVIEW.md; the generic chat stays unchanged and does not allocate seats.
