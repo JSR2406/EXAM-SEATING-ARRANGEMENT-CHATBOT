@@ -164,6 +164,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 <div className="flex-1 relative">
                     <textarea
                         ref={textareaRef}
+                        maxLength={1000}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         onKeyDown={handleKeyDown}

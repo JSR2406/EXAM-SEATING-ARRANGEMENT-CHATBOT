@@ -1,30 +1,10 @@
-# Conversational AI Prototype · Exam Seating Repository
+# Conversational UI Prototype · Exam Seating Repository
 
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mini-project-ai-backend.vercel.app)
-[![Tech Stack](https://img.shields.io/badge/Tech%20Stack-React%20%2B%20FastAPI-blue?style=for-the-badge)](https://mini-project-ai-backend.vercel.app)
-[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+This repository's existing code is a generic chatbot UI/backend wrapper, substantially overlapping the general chatbot project. It does not contain a seating allocation algorithm, room/student data model, exam scheduling or conflict validation. The current hardening draft intentionally serves a stateless, deterministic text-only UI demo; no model inference, RAG, voice, database retention, upload or seating functionality is claimed.
 
-An intelligent, full-stack AI chatbot platform featuring Retrieval-Augmented Generation (RAG), voice interaction, and real-time sentiment analysis. Designed for a premium user experience with a sleek, responsive interface.
+**Prior deployment link is historical and not verified to serve this draft.** This draft has not been merged or deployed. Never submit real student records or private documents.
 
----
-
-## 🚀 Live Demo
-Experience the platform here: **[https://exam-seating-chatbot.vercel.app/](https://exam-seating-chatbot.vercel.app/)**
-
----
-
-## ✨ Key Features
-
-- **🧠 Advanced RAG Engine**: Upload documents (PDF, Docx, Text) and chat with your data using context-aware responses.
-- **🎙️ Voice Interaction**: Full support for Speech-to-Text (STT) and Text-to-Speech (TTS) for hands-free engagement.
-- **🎭 Sentiment Analysis**: Real-time detection of user sentiment to tailor AI responses and provide emotional insights.
-- **📊 Analytics Dashboard**: Gain deep insights into conversation metrics, user engagement, and platform performance.
-- **🎨 Premium UI/UX**: Built with React, Tailwind CSS, and Framer Motion for smooth animations and a modern aesthetic.
-- **🛡️ Secure & Scalable**: Robust FastAPI backend with PostgreSQL/SQLAlchemy and ChromaDB for vector storage.
-
----
-
-## 🛠️ Technology Stack
+## 🛠️ Historical Technology Stack
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -66,7 +46,7 @@ Experience the platform here: **[https://exam-seating-chatbot.vercel.app/](https
    ```
 3. Install dependencies:
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements-demo.txt
    ```
 4. Configure environment variables in `.env`.
 5. Run the server:
@@ -114,6 +94,6 @@ Built with ❤️ by [Janmejay Singh](https://github.com/JSR2406)
 | General chatbot tests | [`test_capabilities.py`](test_capabilities.py) |
 | Basic test script | [`test_simple.py`](test_simple.py) |
 
-The current files primarily implement a general-purpose chatbot. An exam-specific seating allocation algorithm is not established by the current implementation guide.
+The current files primarily implement a general-purpose chatbot. An exam-specific seating allocation algorithm is absent. This demo exposes process health and a bounded fixed capability message only. Legacy chatbot/RAG/voice/session code is retained but not mounted; it requires a separate authorized identity, cost and data isolation review. See [demo boundary](docs/DEMO_BOUNDARY.md).
 
 For code review, open a scoped [issue](https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT/issues) or [pull request](https://github.com/JSR2406/EXAM-SEATING-ARRANGEMENT-CHATBOT/pulls) with a reproducible case and the relevant verification result.

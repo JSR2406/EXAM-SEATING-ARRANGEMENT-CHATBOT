@@ -49,7 +49,7 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
     const [isTyping, setIsTyping] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const sendMessage = useCallback(async (messageText: string, useRag = true) => {
+    const sendMessage = useCallback(async (messageText: string, _useRag = false) => {
         try {
             setIsLoading(true);
             setError(null);
@@ -66,9 +66,8 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
 
             // Send to API
             const response = await axios.post(`${API_BASE_URL}/chat`, {
-                session_id: sessionId,
                 message: messageText,
-                use_rag: useRag,
+                use_rag: false,
             });
 
             const data = response.data;
